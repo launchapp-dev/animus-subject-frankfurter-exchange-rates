@@ -1,0 +1,69 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-frankfurter-exchange-rates"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Frankfurter exchange rates subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-frankfurter-exchange-rates"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "frankfurter.exchange_rate/list",
+  "frankfurter.exchange_rate/get",
+  "frankfurter.exchange_rate/schema",
+  "health/check",
+]
+subject_kinds = ["frankfurter.exchange_rate"]
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_API_URL"
+description = "Optional Frankfurter API base URL. Defaults to https://api.frankfurter.dev/v2."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_BASE"
+description = "Optional base currency. Defaults to USD."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_QUOTES"
+description = "Optional comma-separated quote currencies. Defaults to EUR,GBP,JPY,CAD,AUD."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_DATE"
+description = "Optional historical date, formatted YYYY-MM-DD. Defaults to latest available rates."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_PROVIDERS"
+description = "Optional comma-separated provider keys passed to Frankfurter."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_MIN_RATE"
+description = "Optional local minimum numeric rate filter."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_MAX_RATE"
+description = "Optional local maximum numeric rate filter."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_LOCAL_QUERY"
+description = "Optional local text query applied to exchange-rate rows after fetch."
+required = false
+
+[[env]]
+key = "FRANKFURTER_EXCHANGE_RATES_LIMIT"
+description = "Optional maximum exchange-rate row count from 1 to 100. Defaults to 20."
+required = false
